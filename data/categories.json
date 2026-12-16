@@ -1,0 +1,26 @@
+[
+    {
+        "id":  "homme",
+        "name":  "Parfums Homme",
+        "gender":  "homme",
+        "active":  true
+    },
+    {
+        "id":  "femme",
+        "name":  "Parfums Femme",
+        "gender":  "femme",
+        "active":  true
+    },
+    {
+        "id":  "unisexe",
+        "name":  "Parfums Unisexes",
+        "gender":  "unisexe",
+        "active":  true
+    },
+    {
+        "id":  "nouveautes",
+        "name":  "Nouveautés",
+        "gender":  null,
+        "active":  true
+    }
+]

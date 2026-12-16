@@ -1,0 +1,10 @@
+{
+    "storeName":  "Parfum",
+    "currency":  "MAD",
+    "deliveryFeeCents":  3000,
+    "freeDeliveryThresholdCents":  null,
+    "lowStockThreshold":  5,
+    "supportEmail":  "",
+    "supportPhone":  "",
+    "whatsappNumber":  ""
+}

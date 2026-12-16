@@ -1,0 +1,10 @@
+<div class="container page-shell"><p class="admin-banner">Mode démonstration : l’espace propriétaire n’est pas protégé par une authentification.</p>
+  <div class="admin-layout"><nav class="admin-nav" aria-label="Administration"><a href="/admin">Vue d’ensemble</a><a href="/admin/products">Produits</a><a href="/admin/taxonomy">Catégories & marques</a><a href="/admin/orders">Commandes</a><a class="is-active" href="/admin/inventory">Inventaire</a><a href="/admin/customers">Clients</a><a href="/admin/settings">Paramètres</a></nav>
+    <section class="admin-content"><div class="page-heading"><h1>Inventaire</h1></div>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Produit</th><th>Variante</th><th>SKU</th><th>Stock</th><th>Ajustement</th></tr></thead><tbody>
+        <?php foreach ($products as $product): foreach ($product['variants'] as $variant): ?><tr><td><?= e($product['name']) ?></td><td><?= e($variant['concentration']) ?> · <?= (int) $variant['sizeMl'] ?> ml</td><td><?= e($variant['sku']) ?></td><td><?= (int) $variant['stock'] ?></td><td><form method="post" action="/admin/inventory/adjust" class="inline-form"><input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="variant_id" value="<?= e($variant['id']) ?>"><input name="change" type="number" step="1" required placeholder="+ / −"><input name="reason" required placeholder="Motif"><button class="button button--small" type="submit">Enregistrer</button></form></td></tr><?php endforeach; endforeach; ?>
+      </tbody></table></div>
+      <section class="admin-section"><h2>Derniers mouvements</h2><div class="data-table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>SKU</th><th>Variation</th><th>Motif</th><th>Commande</th></tr></thead><tbody><?php foreach ($movements as $movement): ?><tr><td><?= e(substr($movement['createdAt'], 0, 10)) ?></td><td><?= e($movement['sku']) ?></td><td><?= (int) $movement['quantityChange'] ?></td><td><?= e($movement['reason']) ?></td><td><?= e($movement['reference'] ?? '—') ?></td></tr><?php endforeach; ?></tbody></table></div></section>
+    </section>
+  </div>
+</div>

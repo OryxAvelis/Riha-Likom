@@ -1,0 +1,16 @@
+[
+    {
+        "code":  "BIENVENUE10",
+        "type":  "percentage",
+        "value":  10,
+        "minimumCents":  50000,
+        "label":  "10% de réduction dès 500 MAD"
+    },
+    {
+        "code":  "PARFUM50",
+        "type":  "fixed",
+        "valueCents":  5000,
+        "minimumCents":  30000,
+        "label":  "50 MAD de réduction dès 300 MAD"
+    }
+]

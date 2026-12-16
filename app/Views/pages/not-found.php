@@ -1,0 +1,1 @@
+<div class="container page-shell"><div class="empty-state"><h1><?= e($title ?? 'Page introuvable') ?></h1><p>Cette page ou ce produit n’existe pas.</p><a class="button button--red" href="/products">Parcourir les parfums</a></div></div>

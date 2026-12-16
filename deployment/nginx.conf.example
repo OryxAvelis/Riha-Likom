@@ -1,0 +1,28 @@
+server {
+    listen 80;
+    server_name example.test;
+    root /srv/perfume-store/public;
+    index index.php;
+
+    location ~ /\.(?!well-known/) {
+        deny all;
+    }
+
+    location ~* \.(json|log|sql|bak|old|orig|dist|zip|tar|gz|env|ini|conf|sqlite|db|md)$ {
+        deny all;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location = /index.php {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/index.php;
+        fastcgi_pass unix:/run/php/php-fpm.sock;
+    }
+
+    location ~ \.php$ {
+        return 404;
+    }
+}

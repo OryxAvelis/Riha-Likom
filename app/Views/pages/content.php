@@ -1,0 +1,1 @@
+<div class="container page-shell"><div class="page-heading"><h1><?= e($title) ?></h1></div><div class="about-copy"><p><?= e($copy) ?></p><a class="button button--light" href="/">Retour à l’accueil</a></div></div>

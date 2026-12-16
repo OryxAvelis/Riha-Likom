@@ -1,0 +1,9 @@
+<div class="container page-shell"><p class="admin-banner">Mode démonstration : l’espace propriétaire n’est pas protégé par une authentification.</p>
+  <div class="admin-layout"><nav class="admin-nav" aria-label="Administration"><a href="/admin">Vue d’ensemble</a><a class="is-active" href="/admin/products">Produits</a><a href="/admin/taxonomy">Catégories & marques</a><a href="/admin/orders">Commandes</a><a href="/admin/inventory">Inventaire</a><a href="/admin/customers">Clients</a><a href="/admin/settings">Paramètres</a></nav>
+    <section class="admin-content"><div class="page-heading"><h1>Produits</h1><a class="button button--red button--small" href="/admin/products/new">Ajouter un produit</a></div>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Produit</th><th>Marque</th><th>Variantes</th><th>Stock</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+      <?php foreach ($products as $product): ?><tr><td><a href="/product/<?= rawurlencode($product['slug']) ?>"><?= e($product['name']) ?></a></td><td><?= e($product['brand']) ?></td><td><?= count($product['variants']) ?></td><td><?= array_sum(array_map(static fn(array $variant): int => (int) $variant['stock'], $product['variants'])) ?></td><td><?= !empty($product['active']) ? 'Actif' : 'Archivé' ?></td><td><div class="button-row"><a class="button button--light button--small" href="/admin/products/<?= rawurlencode($product['id']) ?>">Modifier</a><?php if (!empty($product['active'])): ?><form method="post" action="/admin/products/archive"><input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= e($product['id']) ?>"><button class="button button--danger button--small" type="submit">Archiver</button></form><?php endif; ?></div></td></tr><?php endforeach; ?>
+      </tbody></table></div>
+    </section>
+  </div>
+</div>

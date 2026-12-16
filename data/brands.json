@@ -1,0 +1,52 @@
+[
+    {
+        "id":  "dior",
+        "name":  "Dior",
+        "active":  true
+    },
+    {
+        "id":  "chanel",
+        "name":  "Chanel",
+        "active":  true
+    },
+    {
+        "id":  "yves-saint-laurent",
+        "name":  "Yves Saint Laurent",
+        "active":  true
+    },
+    {
+        "id":  "versace",
+        "name":  "Versace",
+        "active":  true
+    },
+    {
+        "id":  "lattafa",
+        "name":  "Lattafa",
+        "active":  true
+    },
+    {
+        "id":  "giorgio-armani",
+        "name":  "Giorgio Armani",
+        "active":  true
+    },
+    {
+        "id":  "montblanc",
+        "name":  "Montblanc",
+        "active":  true
+    },
+    {
+        "id":  "narciso-rodriguez",
+        "name":  "Narciso Rodriguez",
+        "active":  true
+    },
+    {
+        "id":  "calvin-klein",
+        "name":  "Calvin Klein",
+        "active":  true
+    },
+    {
+        "id":  "givenchy",
+        "name":  "Givenchy",
+        "active":  true
+    }
+]
