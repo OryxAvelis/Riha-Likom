@@ -66,6 +66,8 @@ button:disabled, .is-disabled { cursor: not-allowed; opacity: .55; pointer-event
 .search-suggestions button { width: 100%; display: block; padding: 9px 11px; border: 0; text-align: start; color: var(--black); background: var(--white); font-size: 12px; }
 .search-suggestions button:hover, .search-suggestions button:focus-visible { background: var(--gray); }
 .search-suggestions small { display: block; color: var(--muted); }
+.wishlist-link { width: 39px; height: 40px; display: grid; place-items: center; font-size: 27px; line-height: 1; }
+.wishlist-link:hover { color: var(--red); }
 .cart-link { position: relative; width: 39px; height: 40px; display: grid; place-items: center; }
 .cart-link svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .cart-badge { position: absolute; top: -1px; right: -2px; min-width: 18px; height: 18px; display: grid; place-items: center; padding: 0 4px; border-radius: 20px; color: var(--white); background: var(--red); font-size: 10px; font-weight: 700; }

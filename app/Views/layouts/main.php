@@ -36,6 +36,7 @@ $categories = $categories ?? [];
           <label class="sr-only" for="site-search">Rechercher un parfum</label>
           <div class="search__control"><input id="site-search" name="q" placeholder="Rechercher un parfum"><button type="submit" aria-label="Rechercher">⌕</button></div>
         </form>
+        <a class="wishlist-link" href="/wishlist" aria-label="Ma liste de souhaits"><span aria-hidden="true">♡</span></a>
         <a class="cart-link" href="/cart" aria-label="Panier, <?= (int) $cartCount ?>">🛒<span class="cart-badge"><?= (int) $cartCount ?></span></a>
       </div>
     </div>
