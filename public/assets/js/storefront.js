@@ -69,4 +69,62 @@
       }
     });
   }
+
+  const hero = document.querySelector("[data-hero]");
+  const heroTrack = hero?.querySelector("[data-hero-track]");
+  const heroSlides = hero ? Array.from(hero.querySelectorAll("[data-hero-slide]")) : [];
+  const heroControls = hero?.querySelector("[data-hero-controls]");
+
+  if (hero && heroTrack && heroSlides.length > 1 && heroControls) {
+    const indicators = Array.from(hero.querySelectorAll("[data-hero-indicator]"));
+    const previousButton = hero.querySelector("[data-hero-previous]");
+    const nextButton = hero.querySelector("[data-hero-next]");
+    const toggleButton = hero.querySelector("[data-hero-toggle]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let activeSlide = 0;
+    let paused = reducedMotion.matches;
+    let timer = null;
+
+    const showSlide = (nextIndex) => {
+      activeSlide = (nextIndex + heroSlides.length) % heroSlides.length;
+      heroTrack.style.transform = `translate3d(-${activeSlide * 100}%, 0, 0)`;
+      heroSlides.forEach((slide, index) => {
+        const isActive = index === activeSlide;
+        slide.setAttribute("aria-hidden", String(!isActive));
+        slide.toggleAttribute("inert", !isActive);
+        const heading = slide.querySelector("h1");
+        slide.setAttribute("aria-label", `${index + 1} sur ${heroSlides.length}${heading ? ` : ${heading.textContent.trim()}` : ""}`);
+      });
+      indicators.forEach((indicator, index) => {
+        if (index === activeSlide) indicator.setAttribute("aria-current", "true");
+        else indicator.removeAttribute("aria-current");
+      });
+    };
+
+    const syncTimer = () => {
+      if (timer !== null) window.clearInterval(timer);
+      timer = null;
+      if (!paused && !document.hidden) {
+        timer = window.setInterval(() => showSlide(activeSlide + 1), 8000);
+      }
+    };
+
+    const setPaused = (shouldPause) => {
+      paused = shouldPause;
+      toggleButton.textContent = paused ? "Lire" : "Pause";
+      toggleButton.setAttribute("aria-pressed", String(paused));
+      toggleButton.setAttribute("aria-label", paused ? "Reprendre le carrousel" : "Mettre en pause le carrousel");
+      syncTimer();
+    };
+
+    heroControls.hidden = false;
+    previousButton?.addEventListener("click", () => showSlide(activeSlide - 1));
+    nextButton?.addEventListener("click", () => showSlide(activeSlide + 1));
+    indicators.forEach((indicator) => {
+      indicator.addEventListener("click", () => showSlide(Number(indicator.dataset.heroIndicator)));
+    });
+    toggleButton?.addEventListener("click", () => setPaused(!paused));
+    document.addEventListener("visibilitychange", syncTimer);
+    setPaused(paused);
+  }
 })();
