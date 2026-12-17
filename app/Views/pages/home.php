@@ -1,6 +1,5 @@
-<section class="hero"><div class="container hero__inner">
+<section class="hero"><img class="hero__image" src="/assets/images/hero-banner.png" alt=""><div class="container hero__inner">
   <div class="hero__copy"><p class="eyebrow">Le parfum qu’il vous faut</p><h1>Trouvez votre prochain parfum</h1><p>Des parfums pour chaque jour, à des prix accessibles.</p><a class="button button--red" href="/products">Voir la collection</a></div>
-  <div class="hero__art" role="img" aria-label="Flacon de parfum"><span class="hero__dot"></span><span class="hero__platform"></span><span class="bottle"><span class="bottle__cap"></span><span class="bottle__neck"></span><span class="bottle__body"><span class="bottle__label">PARFUM<small>MAROC</small></span></span></span></div>
 </div></section>
 <section class="category-strip container"><div class="category-grid">
   <?php foreach ($categories as $category): ?>
