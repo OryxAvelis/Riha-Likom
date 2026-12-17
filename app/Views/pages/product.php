@@ -1,7 +1,13 @@
 <div class="container page-shell">
   <div class="breadcrumbs"><a href="/">Accueil</a> / <a href="/products">Parfums</a> / <?= e($product['name']) ?></div>
   <div class="product-detail">
-    <div class="product-detail__visual"><span class="product-art product-art--black"><span class="product-art__cap"></span><span class="product-art__neck"></span><span class="product-art__body" data-label="<?= e($product['name']) ?>"></span></span></div>
+    <div class="product-detail__visual">
+      <?php if (!empty($product['image'])): ?>
+        <img class="product-photo product-photo--detail" src="/assets/images/<?= e($product['image']) ?>" alt="<?= e($product['name']) ?>">
+      <?php else: ?>
+        <span class="product-art product-art--black"><span class="product-art__cap"></span><span class="product-art__neck"></span><span class="product-art__body" data-label="<?= e($product['name']) ?>"></span></span>
+      <?php endif; ?>
+    </div>
     <section class="product-detail__info">
       <p class="eyebrow"><?= e($product['brand']) ?></p><h1><?= e($product['name']) ?></h1><p><?= e($product['description']) ?></p>
       <?php if ($selected !== null): ?>

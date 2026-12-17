@@ -45,6 +45,21 @@
         "active":  true
     },
     {
+        "id":  "itraa",
+        "name":  "Itraa",
+        "active":  true
+    },
+    {
+        "id":  "manasik",
+        "name":  "Manasik",
+        "active":  true
+    },
+    {
+        "id":  "al-fakhr",
+        "name":  "Al-Fakhr",
+        "active":  true
+    },
+    {
         "id":  "givenchy",
         "name":  "Givenchy",
         "active":  true

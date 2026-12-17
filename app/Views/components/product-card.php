@@ -14,7 +14,11 @@ $onWishlist = in_array($product['slug'], $_SESSION['wishlist'] ?? [], true);
     <?php if ($variant !== null && $variant['regularPriceCents'] > $variant['priceCents']): ?>
       <span class="discount-tag">−<?= (int) round(($variant['regularPriceCents'] - $variant['priceCents']) * 100 / $variant['regularPriceCents']) ?>%</span>
     <?php endif; ?>
-    <span class="product-art product-art--<?= e($tone) ?>"><span class="product-art__cap"></span><span class="product-art__neck"></span><span class="product-art__body" data-label="<?= e($product['name']) ?>"></span></span>
+    <?php if (!empty($product['image'])): ?>
+      <img class="product-photo product-photo--card" src="/assets/images/<?= e($product['image']) ?>" alt="<?= e($product['name']) ?>" loading="lazy">
+    <?php else: ?>
+      <span class="product-art product-art--<?= e($tone) ?>"><span class="product-art__cap"></span><span class="product-art__neck"></span><span class="product-art__body" data-label="<?= e($product['name']) ?>"></span></span>
+    <?php endif; ?>
   </a>
   <div class="product-card__body">
     <div class="product-card__meta"><span><?= e($product['brand']) ?></span><span><?= e($product['gender'] ?? '') ?></span></div>
