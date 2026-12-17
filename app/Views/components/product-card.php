@@ -10,7 +10,7 @@ $tone = $toneMap[$product['imageTone'] ?? 'black'] ?? 'black';
 $onWishlist = in_array($product['slug'], $_SESSION['wishlist'] ?? [], true);
 ?>
 <article class="product-card">
-  <a class="product-card__visual" href="/product/<?= rawurlencode($product['slug']) ?>" aria-label="Voir <?= e($product['name']) ?>">
+  <a class="product-card__visual<?= !empty($product['image']) ? ' product-card__visual--photo' : '' ?>" href="/product/<?= rawurlencode($product['slug']) ?>" aria-label="Voir <?= e($product['name']) ?>">
     <?php if ($variant !== null && $variant['regularPriceCents'] > $variant['priceCents']): ?>
       <span class="discount-tag">−<?= (int) round(($variant['regularPriceCents'] - $variant['priceCents']) * 100 / $variant['regularPriceCents']) ?>%</span>
     <?php endif; ?>
