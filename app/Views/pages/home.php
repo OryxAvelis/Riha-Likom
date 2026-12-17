@@ -8,7 +8,9 @@
   <?php endforeach; ?>
 </div></section>
 <section class="benefits"><div class="container benefits__inner"><div class="benefit">Livraison partout au Maroc</div><div class="benefit">Paiement à la livraison</div><div class="benefit">Service client</div></div></section>
-<section class="section container">
-  <div class="section-heading"><div><h2>En vedette</h2><p>Une sélection de parfums à découvrir.</p></div><a class="text-link" href="/products">Voir tout</a></div>
-  <div class="product-grid"><?php foreach (array_slice($featured, 0, 4) as $product): ?><?php require dirname(__DIR__) . '/components/product-card.php'; ?><?php endforeach; ?></div>
-</section>
+<?php if ($featured !== []): ?>
+  <section class="section container">
+    <div class="section-heading"><div><h2>En vedette</h2><p>Une sélection de parfums à découvrir.</p></div><a class="text-link" href="/products">Voir tout</a></div>
+    <div class="product-grid"><?php foreach (array_slice($featured, 0, 4) as $product): ?><?php require dirname(__DIR__) . '/components/product-card.php'; ?><?php endforeach; ?></div>
+  </section>
+<?php endif; ?>

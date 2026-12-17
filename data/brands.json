@@ -2,47 +2,47 @@
     {
         "id":  "dior",
         "name":  "Dior",
-        "active":  true
+        "active":  false
     },
     {
         "id":  "chanel",
         "name":  "Chanel",
-        "active":  true
+        "active":  false
     },
     {
         "id":  "yves-saint-laurent",
         "name":  "Yves Saint Laurent",
-        "active":  true
+        "active":  false
     },
     {
         "id":  "versace",
         "name":  "Versace",
-        "active":  true
+        "active":  false
     },
     {
         "id":  "lattafa",
         "name":  "Lattafa",
-        "active":  true
+        "active":  false
     },
     {
         "id":  "giorgio-armani",
         "name":  "Giorgio Armani",
-        "active":  true
+        "active":  false
     },
     {
         "id":  "montblanc",
         "name":  "Montblanc",
-        "active":  true
+        "active":  false
     },
     {
         "id":  "narciso-rodriguez",
         "name":  "Narciso Rodriguez",
-        "active":  true
+        "active":  false
     },
     {
         "id":  "calvin-klein",
         "name":  "Calvin Klein",
-        "active":  true
+        "active":  false
     },
     {
         "id":  "itraa",
@@ -62,6 +62,6 @@
     {
         "id":  "givenchy",
         "name":  "Givenchy",
-        "active":  true
+        "active":  false
     }
 ]
