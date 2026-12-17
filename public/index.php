@@ -60,6 +60,27 @@ if ($path === '/index.php') {
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 
 try {
+    $isAdminPath = $path === '/admin' || str_starts_with($path, '/admin/');
+    if ($isAdminPath) {
+        header('Cache-Control: no-store, private');
+        if (!admin_auth_configured()) {
+            http_response_code(503);
+            $settings = $storage->read('settings.json');
+            render_view('error', [
+                'title' => 'Espace administrateur indisponible',
+                'message' => 'Configurez RIHA_ADMIN_USERNAME et RIHA_ADMIN_PASSWORD_HASH dans l’environnement PHP pour activer l’accès administrateur.',
+                'storeName' => $settings['storeName'] ?? 'Riha Like',
+                'cartCount' => array_sum($_SESSION['cart'] ?? []),
+                'categories' => [],
+                'flashMessage' => null,
+            ]);
+            exit;
+        }
+        if ($path !== '/admin/login' && !admin_session_authenticated()) {
+            redirect('/admin/login');
+        }
+    }
+
     foreach (require $root . '/routes/web.php' as [$routeMethod, $pattern, $controller, $action]) {
         if ($method !== $routeMethod || preg_match($pattern, $path, $matches) !== 1) {
             continue;

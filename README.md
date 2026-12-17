@@ -35,7 +35,9 @@ Product cards link to a dedicated `/product/{slug}` page. Category and brand til
 
 JSON writes use a private lock and staged file replacement. Checkout rechecks stock and deducts it while holding that lock, so concurrent requests cannot buy the same final unit. Carts do not reserve inventory. Orders retain product and variant snapshots. Do not edit the JSON files while the application is processing requests.
 
-The admin routes are intentionally a local demonstration and have no login or authorization. Do not expose this version to the public Internet. Use HTTPS in deployment; sessions use strict mode, HTTP-only cookies, and `SameSite=Lax`. Forms use per-session CSRF tokens.
+Admin access is disabled unless both `RIHA_ADMIN_USERNAME` and `RIHA_ADMIN_PASSWORD_HASH` are set in the PHP process environment. There are no default credentials. Generate the hash with PHP `password_hash($password, PASSWORD_DEFAULT)` outside the repository; never store the plaintext password or hash in project files or Git. For a PowerShell session, set `$env:RIHA_ADMIN_USERNAME` and `$env:RIHA_ADMIN_PASSWORD_HASH` before starting PHP. The login uses `password_verify()`, rotates the session ID, and expires after 15 minutes idle or 8 hours absolute. Changing the configured username or password hash invalidates existing admin sessions on their next request. Five failed attempts in one session trigger a 60-second cooldown; configure server-level rate limiting before public deployment because session limits do not cover attempts from separate sessions. This demo login has no multi-factor authentication.
+
+Use HTTPS in deployment; sessions use strict mode, HTTP-only cookies, and `SameSite=Lax`. Forms use per-session CSRF tokens, separately from admin authentication. Admin pages send `Cache-Control: no-store`. This JSON demo is not production-ready; do not expose it publicly without a security review and production infrastructure.
 
 Run the core JSON checkout/cancellation check with `php tests/smoke.php`.
 

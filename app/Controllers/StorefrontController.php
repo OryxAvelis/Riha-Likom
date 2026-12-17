@@ -242,11 +242,17 @@ final class StorefrontController
     {
         $pages = [
             'about' => ['À propos', 'Nous proposons une sélection de parfums et une expérience d’achat simple, avec livraison au Maroc et paiement à la réception.'],
-            'contact' => ['Contact', 'Pour cette démonstration, aucun message n’est envoyé. Contactez la boutique par les coordonnées indiquées dans les paramètres.'],
-            'information' => ['Informations', 'Cette boutique de démonstration utilise le paiement à la livraison. Les données de démonstration sont stockées dans des fichiers JSON locaux.'],
+            'contact' => ['Contact', 'Contactez la boutique avec l’un des moyens configurés ci-dessous. Aucun formulaire de message n’est envoyé par cette démonstration.'],
+            'information' => ['Informations et confidentialité', 'Informations sur les données utilisées par cette boutique de démonstration.'],
         ];
         [$title, $copy] = $pages[$page] ?? $pages['information'];
-        $this->render('content', ['title' => $title, 'copy' => $copy]);
+        $data = ['title' => $title, 'copy' => $copy];
+        if ($page === 'contact') {
+            $data['contactOptions'] = $this->storage->read('settings.json');
+        } elseif ($page === 'information') {
+            $data['privacyNotice'] = true;
+        }
+        $this->render('content', $data);
     }
 
     private function render(string $page, array $data = []): void
@@ -254,7 +260,7 @@ final class StorefrontController
         $settings = $this->storage->read('settings.json');
         $cartCount = array_sum($_SESSION['cart'] ?? []);
         render_view($page, $data + [
-            'storeName' => $settings['storeName'] ?? 'Parfum',
+            'storeName' => $settings['storeName'] ?? 'Riha Like',
             'cartCount' => $cartCount,
             'categories' => $data['categories'] ?? $this->catalog->categories(),
             'flashMessage' => take_flash(),

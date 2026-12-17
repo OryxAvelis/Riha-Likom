@@ -1,5 +1,5 @@
-<section class="hero"><img class="hero__image" src="/assets/images/hero-banner.png" alt=""><div class="container hero__inner">
-  <div class="hero__copy"><p class="eyebrow">Le parfum qu’il vous faut</p><h1>Trouvez votre prochain parfum</h1><p>Des parfums pour chaque jour, à des prix accessibles.</p><a class="button button--red" href="/products">Voir la collection</a></div>
+<section class="hero"><picture class="hero__picture"><source media="(max-width: 560px)" srcset="/assets/images/hero-mobile.png"><img class="hero__image" src="/assets/images/hero-banner.png" alt=""></picture><div class="container hero__inner">
+  <div class="hero__copy"><p class="eyebrow">Le parfum qu’il vous faut</p><h1>Trouvez votre <span class="hero__second-line">prochain <span class="hero__highlight">parfum</span></span></h1><p>Des parfums pour chaque jour, à des prix accessibles.</p><a class="button button--red hero__cta" href="/products">Voir la collection <span class="hero__cta-arrow" aria-hidden="true">→</span></a></div>
 </div></section>
 <section class="category-strip container"><div class="category-grid">
   <?php foreach ($categories as $category): ?>

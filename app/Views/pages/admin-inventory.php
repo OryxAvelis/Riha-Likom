@@ -1,4 +1,4 @@
-<div class="container page-shell"><p class="admin-banner">Mode démonstration : l’espace propriétaire n’est pas protégé par une authentification.</p>
+<div class="container page-shell"><p class="admin-banner">Espace réservé à l’administrateur connecté.</p>
   <div class="admin-layout"><nav class="admin-nav" aria-label="Administration"><a href="/admin">Vue d’ensemble</a><a href="/admin/products">Produits</a><a href="/admin/taxonomy">Catégories & marques</a><a href="/admin/orders">Commandes</a><a class="is-active" href="/admin/inventory">Inventaire</a><a href="/admin/customers">Clients</a><a href="/admin/settings">Paramètres</a></nav>
     <section class="admin-content"><div class="page-heading"><h1>Inventaire</h1></div>
       <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Produit</th><th>Variante</th><th>SKU</th><th>Stock</th><th>Ajustement</th></tr></thead><tbody>

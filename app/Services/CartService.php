@@ -19,20 +19,77 @@ final class CartService
         foreach ($cart as $variantId => $quantity) {
             $quantity = filter_var($quantity, FILTER_VALIDATE_INT);
             $match = $this->findVariant($products, (string) $variantId);
-            if ($quantity === false || $quantity < 1 || $match === null) {
+            if ($quantity === false || $quantity < 1) {
+                $items[] = [
+                    'variantId' => (string) $variantId,
+                    'quantity' => 0,
+                    'product' => null,
+                    'variant' => null,
+                    'lineTotalCents' => 0,
+                    'available' => false,
+                    'canAdjust' => false,
+                    'unavailableReason' => 'La quantité enregistrée dans le panier est invalide.',
+                ];
                 continue;
             }
+
+            if ($match === null) {
+                $items[] = [
+                    'variantId' => (string) $variantId,
+                    'quantity' => $quantity,
+                    'product' => null,
+                    'variant' => null,
+                    'lineTotalCents' => 0,
+                    'available' => false,
+                    'canAdjust' => false,
+                    'unavailableReason' => 'Cet article n’est plus dans le catalogue.',
+                ];
+                continue;
+            }
+
+            $product = $match['product'];
             $variant = $match['variant'];
-            $lineTotal = (int) $variant['priceCents'] * $quantity;
-            $lineSavings = max(0, (int) $variant['regularPriceCents'] - (int) $variant['priceCents']) * $quantity;
-            $subtotalCents += $lineTotal;
-            $productSavingsCents += $lineSavings;
+            $available = true;
+            $unavailableReason = null;
+            if (($product['active'] ?? false) !== true) {
+                $available = false;
+                $unavailableReason = 'Ce produit a été retiré du catalogue.';
+            } elseif (($variant['active'] ?? false) !== true) {
+                $available = false;
+                $unavailableReason = 'Cette option a été retirée du catalogue.';
+            } elseif ((int) $variant['stock'] < 1) {
+                $available = false;
+                $unavailableReason = 'Cette option est en rupture de stock.';
+            } elseif ((int) $variant['stock'] < $quantity) {
+                $available = false;
+                $unavailableReason = 'La quantité demandée dépasse le stock disponible (' . (int) $variant['stock'] . ' restant(s)).';
+            }
+
+            $lineTotal = $available ? (int) $variant['priceCents'] * $quantity : 0;
+            if ($available) {
+                $subtotalCents += $lineTotal;
+                $productSavingsCents += max(0, (int) $variant['regularPriceCents'] - (int) $variant['priceCents']) * $quantity;
+            }
             $items[] = [
-                'product' => $match['product'],
+                'variantId' => (string) $variantId,
+                'product' => $product,
                 'variant' => $variant,
                 'quantity' => $quantity,
                 'lineTotalCents' => $lineTotal,
+                'available' => $available,
+                'canAdjust' => ($product['active'] ?? false) === true
+                    && ($variant['active'] ?? false) === true
+                    && (int) $variant['stock'] > 0,
+                'unavailableReason' => $unavailableReason,
             ];
+        }
+
+        $canCheckout = $items !== [];
+        foreach ($items as $item) {
+            if (!$item['available']) {
+                $canCheckout = false;
+                break;
+            }
         }
 
         $coupon = $this->coupon((string) ($_SESSION['coupon'] ?? ''), $subtotalCents);
@@ -53,6 +110,7 @@ final class CartService
             'deliveryFeeCents' => $deliveryFeeCents,
             'grandTotalCents' => max(0, $subtotalCents - $discountCents + $deliveryFeeCents),
             'quantity' => array_sum(array_column($items, 'quantity')),
+            'canCheckout' => $canCheckout,
         ];
     }
 

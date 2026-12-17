@@ -53,6 +53,55 @@ function verify_csrf(): void
     }
 }
 
+function admin_auth_configured(): bool
+{
+    $username = getenv('RIHA_ADMIN_USERNAME');
+    $passwordHash = getenv('RIHA_ADMIN_PASSWORD_HASH');
+    return is_string($username)
+        && trim($username) !== ''
+        && is_string($passwordHash)
+        && $passwordHash !== ''
+        && password_get_info($passwordHash)['algoName'] !== 'unknown';
+}
+
+function admin_credential_fingerprint(): string
+{
+    return hash(
+        'sha256',
+        (string) getenv('RIHA_ADMIN_USERNAME') . "\0" . (string) getenv('RIHA_ADMIN_PASSWORD_HASH')
+    );
+}
+
+function admin_session_authenticated(): bool
+{
+    if (($_SESSION['admin_authenticated'] ?? false) !== true) {
+        return false;
+    }
+
+    $now = time();
+    $authenticatedAt = (int) ($_SESSION['admin_authenticated_at'] ?? 0);
+    $lastActivity = (int) ($_SESSION['admin_last_activity'] ?? 0);
+    $credentialFingerprint = $_SESSION['admin_credential_fingerprint'] ?? '';
+    if (!admin_auth_configured() || !is_string($credentialFingerprint)
+        || !hash_equals(admin_credential_fingerprint(), $credentialFingerprint)
+        || $authenticatedAt < 1 || $lastActivity < 1
+        || $now - $authenticatedAt >= 28800
+        || $now - $lastActivity >= 900) {
+        unset(
+            $_SESSION['admin_authenticated'],
+            $_SESSION['admin_authenticated_at'],
+            $_SESSION['admin_last_activity'],
+            $_SESSION['admin_credential_fingerprint'],
+            $_SESSION['csrf_token']
+        );
+        session_regenerate_id(true);
+        return false;
+    }
+
+    $_SESSION['admin_last_activity'] = $now;
+    return true;
+}
+
 function flash(string $message, string $type = 'success'): void
 {
     $_SESSION['flash'] = ['message' => $message, 'type' => $type];

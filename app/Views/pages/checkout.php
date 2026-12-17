@@ -5,15 +5,15 @@
       <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="checkout_nonce" value="<?= e($_SESSION['checkout_nonce'] ?? '') ?>">
       <h2 class="field--full">Vos coordonnées</h2>
       <?php foreach ([
-          'name' => ['Nom complet', 'text'],
-          'phone' => ['Téléphone', 'tel'],
-          'email' => ['E-mail (facultatif)', 'email'],
-          'city' => ['Ville', 'text'],
-          'region' => ['Région', 'text'],
-      ] as $key => [$label, $type]): ?>
-        <div class="field"><label for="checkout-<?= e($key) ?>"><?= e($label) ?><?= $key !== 'email' ? ' *' : '' ?></label><input id="checkout-<?= e($key) ?>" name="<?= e($key) ?>" type="<?= e($type) ?>" value="<?= e($values[$key] ?? '') ?>" <?= $key !== 'email' ? 'required' : '' ?>></div>
+          'name' => ['Nom complet', 'text', 'name'],
+          'phone' => ['Téléphone', 'tel', 'tel'],
+          'email' => ['E-mail (facultatif)', 'email', 'email'],
+          'city' => ['Ville', 'text', 'address-level2'],
+          'region' => ['Région', 'text', 'address-level1'],
+      ] as $key => [$label, $type, $autocomplete]): ?>
+        <div class="field"><label for="checkout-<?= e($key) ?>"><?= e($label) ?><?= $key !== 'email' ? ' *' : '' ?></label><input id="checkout-<?= e($key) ?>" name="<?= e($key) ?>" type="<?= e($type) ?>" autocomplete="<?= e($autocomplete) ?>" value="<?= e($values[$key] ?? '') ?>" <?= $key !== 'email' ? 'required' : '' ?>></div>
       <?php endforeach; ?>
-      <div class="field field--full"><label for="checkout-address">Adresse complète *</label><textarea id="checkout-address" name="address" minlength="8" required><?= e($values['address'] ?? '') ?></textarea></div>
+      <div class="field field--full"><label for="checkout-address">Adresse complète *</label><textarea id="checkout-address" name="address" autocomplete="street-address" minlength="8" required><?= e($values['address'] ?? '') ?></textarea></div>
       <div class="field field--full"><label for="checkout-instructions">Instructions (facultatif)</label><textarea id="checkout-instructions" name="instructions"><?= e($values['instructions'] ?? '') ?></textarea></div>
       <fieldset><legend>Paiement</legend><p>Paiement en espèces à la livraison.</p></fieldset>
       <div class="button-row field--full"><button class="button button--red" type="submit">Confirmer la commande</button><a class="button button--light" href="/cart">Retour au panier</a></div>

@@ -6,8 +6,25 @@
     <div class="button-row field--full"><button class="button button--red" type="submit">Suivre la commande</button></div>
   </form>
   <?php if ($order !== null): ?>
+    <?php
+    $orderStatusLabels = [
+        'pending_confirmation' => 'En attente de confirmation',
+        'confirmed' => 'Confirmée',
+        'processing' => 'En préparation',
+        'shipped' => 'Expédiée',
+        'delivered' => 'Livrée',
+        'cancelled' => 'Annulée',
+        'returned' => 'Retournée',
+    ];
+    $paymentStatusLabels = [
+        'pending_collection' => 'À régler à la livraison',
+        'collected' => 'Réglé à la livraison',
+        'cancelled' => 'Annulé',
+        'refunded' => 'Remboursé',
+    ];
+    ?>
     <section class="admin-section"><h2>Référence : <?= e($order['reference']) ?></h2>
-      <p>Statut de commande : <strong><?= e(str_replace('_', ' ', $order['status'])) ?></strong> · Paiement : <strong><?= e(str_replace('_', ' ', $order['paymentStatus'])) ?></strong></p>
+      <p>Commande : <strong><?= e($orderStatusLabels[$order['status']] ?? 'Statut inconnu') ?></strong> · Paiement : <strong><?= e($paymentStatusLabels[$order['paymentStatus']] ?? 'Statut inconnu') ?></strong></p>
       <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Produit</th><th>Variante</th><th>Qté</th><th>Total</th></tr></thead><tbody>
         <?php foreach ($order['items'] as $item): ?><tr><td><?= e($item['productName']) ?></td><td><?= e($item['concentration']) ?> · <?= (int) $item['sizeMl'] ?> ml</td><td><?= (int) $item['quantity'] ?></td><td><?= money((int) $item['lineTotalCents']) ?></td></tr><?php endforeach; ?>
       </tbody></table></div>

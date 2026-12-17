@@ -16,6 +16,10 @@ final class CheckoutController
         if ($summary['items'] === []) {
             redirect('/cart');
         }
+        if (!$summary['canCheckout']) {
+            flash('Ajustez ou retirez les articles indisponibles avant de finaliser la commande.', 'error');
+            redirect('/cart');
+        }
         $_SESSION['checkout_nonce'] = bin2hex(random_bytes(24));
         $this->render('checkout', ['title' => 'Finaliser la commande', 'summary' => $summary]);
     }
@@ -75,7 +79,7 @@ final class CheckoutController
         $order = $this->orders->find($reference);
         if ($order === null) {
             http_response_code(404);
-            render_view('not-found', ['title' => 'Commande introuvable', 'storeName' => 'Parfum', 'cartCount' => 0, 'categories' => [], 'flashMessage' => take_flash()]);
+            render_view('not-found', ['title' => 'Commande introuvable', 'storeName' => 'Riha Like', 'cartCount' => 0, 'categories' => [], 'flashMessage' => take_flash()]);
             return;
         }
         $this->render('confirmation', ['title' => 'Commande confirmée', 'order' => $order]);
@@ -110,7 +114,7 @@ final class CheckoutController
     {
         $settings = $this->storage->read('settings.json');
         render_view($page, $data + [
-            'storeName' => $settings['storeName'] ?? 'Parfum',
+            'storeName' => $settings['storeName'] ?? 'Riha Like',
             'cartCount' => array_sum($_SESSION['cart'] ?? []),
             'categories' => $this->storage->read('categories.json'),
             'flashMessage' => take_flash(),

@@ -9,6 +9,67 @@ final class AdminController
     ) {
     }
 
+    public function loginForm(): void
+    {
+        if (admin_session_authenticated()) {
+            redirect('/admin');
+        }
+        $this->render('admin-login', ['title' => 'Connexion propriétaire']);
+    }
+
+    public function login(): never
+    {
+        verify_csrf();
+        $now = time();
+        if ((int) ($_SESSION['admin_login_lock_until'] ?? 0) > $now) {
+            flash('Trop de tentatives. Réessayez dans une minute.', 'error');
+            redirect('/admin/login');
+        }
+
+        $expectedUsername = getenv('RIHA_ADMIN_USERNAME');
+        $passwordHash = getenv('RIHA_ADMIN_PASSWORD_HASH');
+        $username = $_POST['username'] ?? '';
+        $password = $_POST['password'] ?? '';
+        if (is_string($expectedUsername) && is_string($passwordHash)
+            && is_string($username) && is_string($password)
+            && hash_equals($expectedUsername, $username)
+            && password_verify($password, $passwordHash)) {
+            session_regenerate_id(true);
+            unset($_SESSION['csrf_token'], $_SESSION['admin_login_attempts'], $_SESSION['admin_login_lock_until']);
+            $_SESSION['admin_authenticated'] = true;
+            $_SESSION['admin_authenticated_at'] = $now;
+            $_SESSION['admin_last_activity'] = $now;
+            $_SESSION['admin_credential_fingerprint'] = admin_credential_fingerprint();
+            flash('Connexion administrateur réussie.');
+            redirect('/admin');
+        }
+
+        $attempts = (int) ($_SESSION['admin_login_attempts'] ?? 0) + 1;
+        if ($attempts >= 5) {
+            $_SESSION['admin_login_lock_until'] = $now + 60;
+            unset($_SESSION['admin_login_attempts']);
+        } else {
+            $_SESSION['admin_login_attempts'] = $attempts;
+        }
+        flash('Identifiant ou mot de passe incorrect.', 'error');
+        redirect('/admin/login');
+    }
+
+    public function logout(): never
+    {
+        verify_csrf();
+        unset(
+            $_SESSION['admin_authenticated'],
+            $_SESSION['admin_authenticated_at'],
+            $_SESSION['admin_last_activity'],
+            $_SESSION['admin_credential_fingerprint'],
+            $_SESSION['csrf_token']
+        );
+        session_regenerate_id(true);
+        flash('Session administrateur fermée.');
+        redirect('/admin/login');
+    }
+
     public function dashboard(): void
     {
         $orders = $this->storage->read('orders.json');
@@ -434,15 +495,27 @@ final class AdminController
     public function saveSettings(): never
     {
         verify_csrf();
+        $supportEmail = trim((string) ($_POST['support_email'] ?? ''));
+        $supportPhone = trim((string) ($_POST['support_phone'] ?? ''));
+        $whatsappNumber = preg_replace('/\D+/', '', (string) ($_POST['whatsapp_number'] ?? '')) ?? '';
         $fee = filter_var($_POST['delivery_fee'] ?? null, FILTER_VALIDATE_INT);
         $thresholdRaw = trim((string) ($_POST['free_threshold'] ?? ''));
         $threshold = $thresholdRaw === '' ? null : filter_var($thresholdRaw, FILTER_VALIDATE_INT);
+        if (($supportEmail !== '' && filter_var($supportEmail, FILTER_VALIDATE_EMAIL) === false)
+            || ($supportPhone !== '' && preg_match('/^\+?[\d\s().-]{8,24}$/', $supportPhone) !== 1)
+            || ($whatsappNumber !== '' && (strlen($whatsappNumber) < 8 || strlen($whatsappNumber) > 15))) {
+            flash('Vérifiez l’adresse e-mail et les numéros de contact.', 'error');
+            redirect('/admin/settings');
+        }
         if ($fee === false || $fee < 0 || ($thresholdRaw !== '' && ($threshold === false || $threshold < 0))) {
             flash('Les frais et seuils doivent être des montants entiers en centimes positifs.', 'error');
             redirect('/admin/settings');
         }
         $settings = $this->storage->read('settings.json');
-        $settings['storeName'] = trim((string) ($_POST['store_name'] ?? 'Parfum')) ?: 'Parfum';
+        $settings['storeName'] = trim((string) ($_POST['store_name'] ?? 'Riha Like')) ?: 'Riha Like';
+        $settings['supportEmail'] = $supportEmail;
+        $settings['supportPhone'] = $supportPhone;
+        $settings['whatsappNumber'] = $whatsappNumber;
         $settings['deliveryFeeCents'] = $fee;
         $settings['freeDeliveryThresholdCents'] = $threshold;
         $settings['lowStockThreshold'] = max(0, (int) ($_POST['low_stock_threshold'] ?? 5));
@@ -455,10 +528,11 @@ final class AdminController
     {
         $settings = $this->storage->read('settings.json');
         render_view($page, $data + [
-            'storeName' => $settings['storeName'] ?? 'Parfum',
+            'storeName' => $settings['storeName'] ?? 'Riha Like',
             'cartCount' => array_sum($_SESSION['cart'] ?? []),
             'categories' => $this->storage->read('categories.json'),
             'flashMessage' => take_flash(),
+            'adminPage' => $page !== 'admin-login',
         ]);
     }
 
