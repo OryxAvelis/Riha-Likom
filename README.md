@@ -42,3 +42,15 @@ Use HTTPS in deployment; sessions use strict mode, HTTP-only cookies, and `SameS
 Run the core JSON checkout/cancellation check with `php tests/smoke.php`.
 
 This project currently uses JSON files rather than the MySQL schema described in `ARCHITECTURE.md`. JSON storage is suitable only for this single-instance demonstration; it is not a substitute for a transactional database in production.
+
+## Next.js admin and Supabase
+
+The `web/` directory contains the Next.js administration app. It can be
+deployed to Vercel with `web/` as the project root and connected to a dedicated
+Supabase project using the setup in [`supabase/README.md`](./supabase/README.md).
+The Supabase migrations and seed are local files only until they are applied to
+that dedicated project.
+
+The existing PHP storefront has not yet been migrated to Next.js and is not
+hosted by Vercel. Do not point the new schema at a Supabase project that already
+contains another application's data.
